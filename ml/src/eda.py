@@ -18,7 +18,7 @@ plt.rcParams.update({"font.size": 9, "axes.edgecolor": G, "axes.labelcolor": T2,
 
 
 def sv(f, n):
-    f.savefig(os.path.join(FG, n), dpi=170, bbox_inches="tight")
+    f.savefig(os.path.join(FG, n), dpi=300, bbox_inches="tight")
     plt.close(f)
 
 

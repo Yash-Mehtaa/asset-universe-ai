@@ -46,7 +46,7 @@ def main():
             a.text(x + 0.06, y + bh - 0.21, f"{n:,} rows", fontsize=5.6, color=T2, va="center")
             s = "PK: " + ", ".join(pk) + ("\nFK: " + ", ".join(fk) if fk else "")
             a.text(x + 0.06, y + bh - 0.29, s, fontsize=5.5, color=T1, va="top", linespacing=1.35)
-    f.savefig(os.path.join(FG, "er_diagram.png"), dpi=200, bbox_inches="tight")
+    f.savefig(os.path.join(FG, "er_diagram.png"), dpi=300, bbox_inches="tight")
     plt.close(f)
 
 

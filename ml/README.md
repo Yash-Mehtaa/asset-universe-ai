@@ -51,4 +51,3 @@ This deletes and rebuilds asset_universe.db, and rewrites results/ and figures/.
 
 * The "reviewed" agents use a rule based reviewer that stands in for the Claude API. It tests the review pipeline in SQL, not Claude's judgment.
 * Backtests have no trading costs, and the asset list is today's well known names, so results are shown with these limits in the report.
-* Claude (Anthropic) was used as a coding and writing assistant, as cited in the report's References.
