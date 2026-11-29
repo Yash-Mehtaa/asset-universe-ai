@@ -5,6 +5,7 @@ DROP VIEW IF EXISTS v_model_scoreboard;
 DROP VIEW IF EXISTS v_asset_accuracy;
 DROP VIEW IF EXISTS v_agent_daily;
 DROP VIEW IF EXISTS v_agent_perf;
+DROP VIEW IF EXISTS v_split_perf;
 DROP VIEW IF EXISTS v_version_perf;
 DROP VIEW IF EXISTS v_review_effect;
 
@@ -92,3 +93,13 @@ SELECT a.name, k.decision_id, k.review_date, k.action,
        (SELECT AVG(r) FROM e WHERE e.agent_id = k.agent_id AND e.n BETWEEN k.n0 + 1 AND k.n0 + 63) AS avg_after,
        (SELECT COUNT(*) FROM e WHERE e.agent_id = k.agent_id AND e.n BETWEEN k.n0 + 1 AND k.n0 + 63) AS n_after
 FROM k JOIN agents a USING (agent_id);
+
+CREATE VIEW v_split_perf AS
+WITH d AS (
+    SELECT agent_id, r, CASE WHEN snap_date < '2014-01-01' THEN 'dev' ELSE 'test' END AS part
+    FROM v_agent_daily WHERE r IS NOT NULL
+)
+SELECT a.name, d.part, COUNT(*) AS n_days,
+       AVG(d.r) / SQRT(AVG(d.r * d.r) - AVG(d.r) * AVG(d.r)) * SQRT(252) AS sharpe
+FROM d JOIN agents a USING (agent_id)
+GROUP BY a.agent_id, d.part;

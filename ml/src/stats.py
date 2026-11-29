@@ -45,13 +45,15 @@ def main():
     P = [("ml_relative", "equal_weight"), ("ml_signal", "equal_weight"), ("ml_relative", "long_term"), ("ml_signal", "long_term"), ("long_term", "equal_weight"),
          ("short_term", "equal_weight"), ("mid_term", "equal_weight"), ("short_term_lag0", "short_term"), ("mid_term_lag0", "mid_term"),
          ("short_term_reviewed", "short_term"), ("mid_term_reviewed", "mid_term"), ("long_term_reviewed", "long_term"), ("ml_signal_reviewed", "ml_signal"), ("ml_relative_reviewed", "ml_relative"),
-         ("ml_relative_nocrypto", "equal_weight_nocrypto"), ("ml_signal_nocrypto", "equal_weight_nocrypto")]
+         ("ml_relative_nocrypto", "equal_weight_nocrypto"), ("ml_signal_nocrypto", "equal_weight_nocrypto"),
+         ("ml_wide", "equal_weight"), ("ml_wide", "long_term"), ("ml_wide", "mid_term"), ("ml_wide", "short_term"), ("ml_wide_reviewed", "ml_wide"), ("ml_wide_nocrypto", "equal_weight_nocrypto")]
     q = []
-    for x, y in P:
-        r1, r2 = v[x].to_numpy(), v[y].to_numpy()
-        z = [sh(r1[i]) - sh(r2[i]) for i in (pick(len(r1)) for _ in range(NB))]
-        q.append((x, y, sh(r1), sh(r2), sh(r1) - sh(r2), *ci(z), float(np.mean(np.array(z) > 0))))
-    pd.DataFrame(q, columns=["a", "b", "sharpe_a", "sharpe_b", "diff", "lo", "hi", "p_diff_above_zero"]).to_csv(os.path.join(R, "results", "strategy_ci.csv"), index=False)
+    for m, u in [("all", v), ("test", v[v.index >= "2014-01-01"])]:
+        for x, y in P if m == "all" else [p for p in P if p[0] == "ml_wide"]:
+            r1, r2 = u[x].to_numpy(), u[y].to_numpy()
+            z = [sh(r1[i]) - sh(r2[i]) for i in (pick(len(r1)) for _ in range(NB))]
+            q.append((x, y, m, sh(r1), sh(r2), sh(r1) - sh(r2), *ci(z), float(np.mean(np.array(z) > 0))))
+    pd.DataFrame(q, columns=["a", "b", "window", "sharpe_a", "sharpe_b", "diff", "lo", "hi", "p_diff_above_zero"]).to_csv(os.path.join(R, "results", "strategy_ci.csv"), index=False)
     print(pd.read_csv(os.path.join(R, "results", "model_ci.csv")).round(4).to_string(index=False))
     print(pd.read_csv(os.path.join(R, "results", "strategy_ci.csv")).round(3).to_string(index=False))
     c.close()

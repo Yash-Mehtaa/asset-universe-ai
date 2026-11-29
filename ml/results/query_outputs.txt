@@ -151,12 +151,13 @@ rel_up_5d        1          1  5348
 Q10
         name  total_ret  ann_ret  sharpe  max_dd  win_rate  n_trades  sharpe_rank
 equal_weight      4.823    0.253   1.616  -0.165     0.957       216            1
-   long_term      3.259    0.204   1.376  -0.174     0.669      1203            2
- ml_relative      9.039    0.343   1.340  -0.375     0.559      1456            3
-  short_term      3.893    0.225   1.008  -0.353     0.529      5828            4
-    mid_term      1.983    0.150   0.929  -0.295     0.527      8925            5
-buy_hold_spy      1.601    0.130   0.903  -0.186       NaN         1            6
-   ml_signal      0.795    0.078   0.601  -0.215     0.576      1304            7
+     ml_wide      3.757    0.221   1.463  -0.165     0.685       610            2
+   long_term      3.259    0.204   1.376  -0.174     0.669      1203            3
+ ml_relative      9.039    0.343   1.340  -0.375     0.559      1456            4
+  short_term      3.893    0.225   1.008  -0.353     0.529      5828            5
+    mid_term      1.983    0.150   0.929  -0.295     0.527      8925            6
+buy_hold_spy      1.601    0.130   0.903  -0.186       NaN         1            7
+   ml_signal      0.795    0.078   0.601  -0.215     0.576      1304            8
 
 Q11
  prob_bucket  n_buys  avg_fwd_5d_return
@@ -175,6 +176,8 @@ ml_relative_reviewed   keep         49                        4.34
 ml_relative_reviewed   tune         20                       12.87
   ml_signal_reviewed   keep         19                        0.33
   ml_signal_reviewed   tune         11                        1.39
+    ml_wide_reviewed   keep         21                        2.10
+    ml_wide_reviewed   tune         10                        0.40
  short_term_reviewed   keep         30                       14.34
  short_term_reviewed   tune         30                        6.75
 

@@ -128,13 +128,13 @@ def main():
     f.tight_layout()
     sv(f, "eda_returns.png")
 
-    v = pd.read_sql("SELECT a.name, s.snap_date, s.total_value FROM performance_snapshots s JOIN agents a USING (agent_id) WHERE a.name IN ('short_term', 'mid_term', 'long_term', 'ml_signal', 'ml_relative', 'equal_weight', 'buy_hold_spy')", c)
+    v = pd.read_sql("SELECT a.name, s.snap_date, s.total_value FROM performance_snapshots s JOIN agents a USING (agent_id) WHERE a.name IN ('short_term', 'mid_term', 'long_term', 'ml_signal', 'ml_relative', 'ml_wide', 'equal_weight', 'buy_hold_spy')", c)
     v["snap_date"] = pd.to_datetime(v.snap_date)
     v = v.pivot(index="snap_date", columns="name", values="total_value")
     f, a = plt.subplots(figsize=(7.0, 3.3))
-    for i, n in enumerate(["short_term", "mid_term", "long_term", "ml_signal", "ml_relative", "equal_weight", "buy_hold_spy"]):
+    for i, n in enumerate(["short_term", "mid_term", "long_term", "ml_signal", "ml_relative", "ml_wide", "equal_weight", "buy_hold_spy"]):
         a.plot(v.index, v[n], color=S[i], lw=1.5, label=n)
-    for n, o in [("ml_relative", 4), ("equal_weight", 0), ("short_term", -4), ("buy_hold_spy", 0)]:
+    for n, o in [("ml_relative", 4), ("equal_weight", 5), ("ml_wide", -6), ("short_term", 6), ("buy_hold_spy", 0)]:
         a.annotate(n, (v.index[-1], v[n].iloc[-1]), xytext=(5, o), textcoords="offset points", color=T1, va="center", fontsize=7)
     a.set_yscale("log")
     a.yaxis.set_major_locator(FixedLocator([10000, 20000, 50000, 100000]))

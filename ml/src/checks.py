@@ -1,5 +1,5 @@
 # Names that must stay: DB, the function name main, and every table and column name. Names that can change: R, c, o, t, a, b, d, e, f, g, k, m, n, p, q, r, s, u, v, x, y, z, the loop variables.
-import sqlite3, os
+import sqlite3, os, json
 import numpy as np, pandas as pd
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -73,6 +73,14 @@ def main():
     i = 70
     h = [0.01, 1.01 ** 5 - 1, 1.01 ** 20 - 1, 1.01 ** 60 - 1, np.mean([1.01 ** (i - j) for j in range(5)]) / np.mean([1.01 ** (i - j) for j in range(20)]) - 1, 0.0, 100.0, 0.0, 1]
     ck("features match a hand worked example", max(abs(a - b) for a, b in zip(r, h)) < 1e-6, "a series growing 1% a day gives return 0.01, 5 and 20 and 60 day returns 1.01 to the power 5, 20, 60 minus 1, zero volatility, RSI 100, no drop from the high")
+    t = pd.read_csv(os.path.join(R, "results", "tuning.csv"))
+    u = t[(t.strategy == "ml_signal") & (t.task == "up_5d")]
+    pk = int(u.loc[u.sharpe_dev.idxmax(), "value"])
+    sp = pd.read_sql("SELECT name, part, sharpe FROM v_split_perf WHERE name = 'ml_wide'", c).set_index("part").sharpe
+    tn = json.loads(pd.read_sql("SELECT s.params FROM strategies s JOIN agents a USING (agent_id) WHERE a.name = 'ml_wide'", c).params[0])["top_n"]
+    r = u[u.value == pk].iloc[0]
+    e = max(abs(sp["dev"] - r.sharpe_dev), abs(sp["test"] - r.sharpe_test))
+    ck("ML setting was picked on the development years only", tn == pk and e < 1e-9, f"top_n {pk} has the best 2010 to 2013 Sharpe of the 4 tried and is the ml_wide setting, and SQL gives the same 2010 to 2013 and 2014 to 2017 Sharpe as the tuning script, max difference {e:.2e}")
     open(os.path.join(R, "results", "checks.txt"), "w").write("\n".join(o) + "\n")
     print("\n".join(o))
     if any(x.startswith("FAIL") for x in o):

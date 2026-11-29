@@ -1,6 +1,7 @@
 PASS  features use only past data: recomputed 9 features from prices cut at each date for 120 sample rows, max difference 6.66e-16
 PASS  labels look 5 trading days ahead: 55182 labeled rows match close 5 rows later
 PASS  walk forward has an embargo: 8 folds, smallest gap between last train date and first test date is 6 trading days
-PASS  SQL backtest metrics match numpy: 25 agents, total return, Sharpe and max drawdown, max difference 4.88e-15
-PASS  trades replay to the final portfolio: 25 agents and 69763 trades rebuilt cash and positions, largest relative gap 4.48e-13, lowest cash or position -0.0000
+PASS  SQL backtest metrics match numpy: 29 agents, total return, Sharpe and max drawdown, max difference 4.88e-15
+PASS  trades replay to the final portfolio: 29 agents and 72784 trades rebuilt cash and positions, largest relative gap 4.48e-13, lowest cash or position -0.0000
 PASS  features match a hand worked example: a series growing 1% a day gives return 0.01, 5 and 20 and 60 day returns 1.01 to the power 5, 20, 60 minus 1, zero volatility, RSI 100, no drop from the high
+PASS  ML setting was picked on the development years only: top_n 20 has the best 2010 to 2013 Sharpe of the 4 tried and is the ml_wide setting, and SQL gives the same 2010 to 2013 and 2014 to 2017 Sharpe as the tuning script, max difference 1.11e-15

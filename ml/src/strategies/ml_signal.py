@@ -1,4 +1,4 @@
-# Names that must stay: the class name, template_name, default_params keys, generate_signals, and the p_up column. Names that can change: the local names.
+# Names that must stay: the class names, template_name, default_params keys, generate_signals, and the p_up column. Names that can change: the local names.
 from strategies.base import Strategy, TradeSignal
 
 
@@ -39,3 +39,8 @@ class MLSignalStrategy(Strategy):
             out.append(TradeSignal(symbol=s, asset_type=t, side="buy" if tw[s] > w else "sell", target_weight=tw[s],
                                    rationale=f"#{rk[s]} ML pick: {s} prob up {p:.3f}. Target {tw[s]*100:.1f}% of portfolio."))
         return out
+
+
+class MLWideStrategy(MLSignalStrategy):
+    template_name = "ml_wide"
+    default_params = {**MLSignalStrategy.default_params, "top_n": 20}

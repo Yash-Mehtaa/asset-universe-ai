@@ -11,10 +11,11 @@ DB = os.path.join(R, "asset_universe.db")
 START = "2010-01-04"
 END = "2017-10-30"
 CAP = 10000.0
-K = {"momentum": "min_change_pct", "trend_following": "min_trend_pct", "risk_parity": "max_position_weight", "ml_signal": "top_n"}
+K = {"momentum": "min_change_pct", "trend_following": "min_trend_pct", "risk_parity": "max_position_weight", "ml_signal": "top_n", "ml_wide": "top_n"}
 B = [
     ("short_term", "momentum", 1, None), ("mid_term", "trend_following", 1, None), ("long_term", "risk_parity", 5, None),
     ("ml_signal", "ml_signal", 5, "up_5d"), ("ml_relative", "ml_signal", 5, "rel_up_5d"),
+    ("ml_wide", "ml_wide", 5, "up_5d"),
 ]
 AG = [(n, t, c, "agent", "base", 1, 0, k) for n, t, c, k in B]
 AG += [("equal_weight", "equal_weight", 5, "benchmark", "base", 1, 0, None), ("buy_hold_spy", "buy_hold", 1, "benchmark", "base", 0, 0, None)]
