@@ -110,21 +110,36 @@ def main():
     k = ["stock", "etf", "commodity", "crypto"]
     u = pd.read_sql("SELECT a.asset_type, f.up_5d FROM features f JOIN assets a USING (asset_id) WHERE f.up_5d IS NOT NULL", c)
     m = u.groupby("asset_type").up_5d.mean() * 100
-    f, ax = plt.subplots(1, 2, figsize=(7.0, 2.6))
-    ax[0].boxplot([p.r[p.asset_type == z].dropna() for z in k], whis=(1, 99), showfliers=False, widths=0.55, patch_artist=True,
+    f, ax = plt.subplots(1, 3, figsize=(7.0, 2.5), gridspec_kw={"width_ratios": [1.3, 1, 1]})
+    w0 = w.loc["2013-04-29":]
+    for i, z in enumerate(["SPY", "AAPL", "GLD", "USO", "BTC"]):
+        y = w0[z] / w0[z].iloc[0] * 100
+        ax[0].plot(y.index, y, color=S[i], lw=1.3)
+    ax[0].set_yscale("log")
+    ax[0].set_ylabel("Indexed to 100 (log scale)")
+    ax[0].xaxis.set_major_locator(md.YearLocator(2))
+    ax[0].xaxis.set_major_formatter(md.DateFormatter("%Y"))
+    for z in ["SPY", "AAPL", "GLD", "USO", "BTC"]:
+        y = w0[z] / w0[z].iloc[0] * 100
+        ax[0].annotate(z, (y.index[-1], y.iloc[-1]), xytext=(3, 0), textcoords="offset points", color=T1, va="center", fontsize=7)
+    ax[0].set_xlim(w0.index[0], w0.index[-1] + pd.Timedelta(days=330))
+    ti(ax[0], "Prices indexed to 100")
+    ax[1].boxplot([p.r[p.asset_type == z].dropna() for z in k], whis=(1, 99), showfliers=False, widths=0.55, patch_artist=True,
                   medianprops={"color": T1}, boxprops={"facecolor": "#e8f0fb", "edgecolor": S[0]}, whiskerprops={"color": S[0]}, capprops={"color": S[0]})
-    ax[0].set_xticks(range(1, 5))
-    ax[0].set_xticklabels(k)
-    ax[0].set_ylabel("Daily return (%)")
-    ti(ax[0], "Daily returns (whiskers: 1st to 99th percentile)")
-    ax[1].bar(k, [m[z] for z in k], color=S[1], width=0.55)
+    ax[1].set_xticks(range(1, 5))
+    ax[1].set_xticklabels(k, rotation=30, ha="right", fontsize=8)
+    ax[1].set_ylabel("Daily return (%)")
+    ti(ax[1], "Daily returns (1st to 99th pct)")
+    ax[2].bar(k, [m[z] for z in k], color=S[1], width=0.55)
+    ax[2].set_xticks(range(4))
+    ax[2].set_xticklabels(k, rotation=30, ha="right", fontsize=8)
     for i, z in enumerate(k):
-        ax[1].text(i, m[z] + 1.5, f"{m[z]:.1f}%", ha="center", fontsize=7, color=T1)
-    ax[1].axhline(u.up_5d.mean() * 100, color=T2, ls="--", lw=1)
-    ax[1].text(-0.4, 68, f"dashed line: all assets, {u.up_5d.mean() * 100:.1f}%", ha="left", fontsize=7, color=T2)
-    ax[1].set_ylim(0, 75)
-    ax[1].set_ylabel("Share of days (%)")
-    ti(ax[1], "Days with a gain over the next 5 days")
+        ax[2].text(i, m[z] + 1.5, f"{m[z]:.1f}%", ha="center", fontsize=7, color=T1)
+    ax[2].axhline(u.up_5d.mean() * 100, color=T2, ls="--", lw=1)
+    ax[2].text(-0.4, 68, f"dashed line: all assets, {u.up_5d.mean() * 100:.1f}%", ha="left", fontsize=7, color=T2)
+    ax[2].set_ylim(0, 75)
+    ax[2].set_ylabel("Share of days (%)")
+    ti(ax[2], "Gain 5 days later")
     f.tight_layout()
     sv(f, "eda_returns.png")
 

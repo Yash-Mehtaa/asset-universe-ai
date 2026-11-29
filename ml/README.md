@@ -50,5 +50,5 @@ This deletes and rebuilds asset_universe.db, and rewrites results/ and figures/.
 
 ## Notes
 
-* The "reviewed" agents use a rule based reviewer that stands in for the Claude API. It tests the review pipeline in SQL, not Claude's judgment.
+* The "reviewed" agents use a rule based reviewer that stands in for Claude. My app (GitHub repo asset-universe-ai) is set up to call the Claude API for reviews, but the backtest covers 2010 to 2017, which Claude's training data includes, and API runs can't be repeated exactly. So this tests the review pipeline in SQL, not Claude's judgment.
 * Backtests have no trading costs, and the asset list is today's well known names, so results are shown with these limits in the report.
