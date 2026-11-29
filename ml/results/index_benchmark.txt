@@ -1,0 +1,2 @@
+with index: median 0.1013 ms over 300 runs | plan: SEARCH daily_prices USING INDEX idx_prices_date (price_date>? AND price_date<?)
+without index: median 0.7709 ms over 300 runs | plan: SCAN daily_prices
