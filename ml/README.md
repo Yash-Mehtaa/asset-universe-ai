@@ -17,7 +17,7 @@ CS 210 Data Management in Data Science. Individual project by Yash Mehta (Net ID
 * src/stats.py: block bootstrap intervals (results/model_ci.csv, results/strategy_ci.csv)
 * src/checks.py: 6 correctness tests (results/checks.txt)
 * src/run_queries.py: runs sql/queries.sql and saves results/query_outputs.txt
-* src/eda.py: makes the five charts in figures/
+* src/eda.py: makes the six charts in figures/
 * src/schema_diagram.py: draws the table diagram (figures/er_diagram.png) from the database
 * src/bench.py: index timing test (results/index_benchmark.txt)
 * src/run_all.py: runs everything above in order
