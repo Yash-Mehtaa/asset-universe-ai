@@ -1,26 +1,24 @@
-# Names that must stay: A, S, DB, RAW, START, the function name main, and every table and column name. Names that can change: f, d, c, r, n, k, the loop variables.
-import sqlite3, pandas as pd, os, sys
+# Names that must stay: A, DB, RAW, START, END, the function name main, and every table and column name. Names that can change: f, d, c, r, n, k, g, the loop variables.
+import sqlite3, pandas as pd, os
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DB = os.path.join(R, "asset_universe.db")
 RAW = os.path.join(R, "data", "raw")
-START = "2012-11-12"
+START = "2005-02-25"
+END = "2017-11-06"
 A = [
-    ("AAPL", "aapl", "stock", "Apple"), ("MSFT", "msft", "stock", "Microsoft"),
-    ("GOOGL", "googl", "stock", "Alphabet"), ("AMZN", "amzn", "stock", "Amazon"),
-    ("NVDA", "nvda", "stock", "NVIDIA"), ("META", "fb", "stock", "Meta (Facebook)"),
-    ("TSLA", "tsla", "stock", "Tesla"), ("JPM", "jpm", "stock", "JPMorgan Chase"),
-    ("V", "v", "stock", "Visa"), ("WMT", "wmt", "stock", "Walmart"),
-    ("SPY", "spy", "etf", "SPDR S&P 500"), ("QQQ", "qqq", "etf", "Invesco QQQ"),
-    ("VOO", "voo", "etf", "Vanguard S&P 500"), ("VTI", "vti", "etf", "Vanguard Total Market"),
-    ("IWM", "iwm", "etf", "iShares Russell 2000"), ("DIA", "dia", "etf", "SPDR Dow Jones"),
-    ("GLD", "gld", "commodity", "SPDR Gold"), ("SLV", "slv", "commodity", "iShares Silver"),
-    ("USO", "uso", "commodity", "US Oil Fund"),
+    ("AAPL", "aapl.us.txt", "stock", "Apple"), ("MSFT", "msft.us.txt", "stock", "Microsoft"),
+    ("GOOGL", "googl.us.txt", "stock", "Alphabet"), ("AMZN", "amzn.us.txt", "stock", "Amazon"),
+    ("NVDA", "nvda.us.txt", "stock", "NVIDIA"), ("META", "fb.us.txt", "stock", "Meta (Facebook)"),
+    ("TSLA", "tsla.us.txt", "stock", "Tesla"), ("JPM", "jpm.us.txt", "stock", "JPMorgan Chase"),
+    ("V", "v.us.txt", "stock", "Visa"), ("WMT", "wmt.us.txt", "stock", "Walmart"),
+    ("SPY", "spy.us.txt", "etf", "SPDR S&P 500"), ("QQQ", "qqq.us.txt", "etf", "Invesco QQQ"),
+    ("VOO", "voo.us.txt", "etf", "Vanguard S&P 500"), ("VTI", "vti.us.txt", "etf", "Vanguard Total Market"),
+    ("IWM", "iwm.us.txt", "etf", "iShares Russell 2000"), ("DIA", "dia.us.txt", "etf", "SPDR Dow Jones"),
+    ("GLD", "gld.us.txt", "commodity", "SPDR Gold"), ("SLV", "slv.us.txt", "commodity", "iShares Silver"),
+    ("USO", "uso.us.txt", "commodity", "US Oil Fund"),
+    ("BTC", "btc.crypto.csv", "crypto", "Bitcoin"), ("ETH", "eth.crypto.csv", "crypto", "Ethereum"),
 ]
-
-
-def path(k):
-    return os.path.join(RAW, k + ".us.txt")
 
 
 def main():
@@ -28,39 +26,53 @@ def main():
         os.remove(DB)
     c = sqlite3.connect(DB)
     c.executescript(open(os.path.join(R, "sql", "schema.sql")).read())
-    spy = pd.read_csv(path("spy"), parse_dates=["Date"])
-    cal = set(spy.loc[spy.Date >= START, "Date"])
+    g = pd.read_csv(os.path.join(RAW, "spy.us.txt"), parse_dates=["Date"])
+    cal = set(g.loc[(g.Date >= START) & (g.Date <= END), "Date"])
     n = 0
-    for s, k, t, nm in A:
-        c.execute("INSERT INTO assets (symbol, src_symbol, asset_type, name) VALUES (?,?,?,?)", (s, k.upper(), t, nm))
+    for s, f, t, nm in A:
+        c.execute("INSERT INTO assets (symbol, src_symbol, asset_type, name) VALUES (?,?,?,?)", (s, f.split(".")[0].upper(), t, nm))
         i = c.execute("SELECT asset_id FROM assets WHERE symbol=?", (s,)).fetchone()[0]
-        d = pd.read_csv(path(k), parse_dates=["Date"]).drop(columns=["OpenInt"])
-        d = d[d.Date >= START].copy()
+        d = pd.read_csv(os.path.join(RAW, f), parse_dates=["Date"])
+        d = d[["Date", "Open", "High", "Low", "Close", "Volume"]]
         d.columns = ["price_date", "open", "high", "low", "close", "volume"]
-        r = {}
-        r["null_values"] = int(d.isna().any(axis=1).sum())
+        d = d[(d.price_date >= START) & (d.price_date <= END)].copy()
+        L = []
+
+        def lg(k, v, a, x=None):
+            L.append((i, k, int(v), a, x))
+
+        v = int(d.isna().any(axis=1).sum())
         d = d.dropna()
-        r["duplicate_dates"] = int(d.price_date.duplicated().sum())
+        lg("null_values", v, "dropped" if v else "none")
+        v = int(d.price_date.duplicated().sum())
         d = d.drop_duplicates("price_date", keep="last")
-        r["nonpositive_price"] = int((d[["open", "high", "low", "close"]] <= 0).any(axis=1).sum())
-        d = d[(d[["open", "high", "low", "close"]] > 0).all(axis=1)]
-        r["high_below_low"] = int((d.high < d.low).sum())
-        d = d[d.high >= d.low]
-        r["open_close_outside_range"] = int(((d.open > d.high) | (d.open < d.low) | (d.close > d.high) | (d.close < d.low)).sum())
-        r["zero_volume_days"] = int((d.volume == 0).sum())
-        r["missing_vs_spy_calendar"] = len(cal - set(d.price_date))
+        lg("duplicate_dates", v, "dropped" if v else "none")
+        m = (d[["open", "high", "low", "close"]] <= 0).any(axis=1)
+        d = d[~m]
+        lg("nonpositive_price", m.sum(), "dropped" if m.sum() else "none")
+        m = d.high < d.low
+        d = d[~m]
+        lg("high_below_low", m.sum(), "dropped" if m.sum() else "none")
+        m = (d.open > d.high) | (d.open < d.low) | (d.close > d.high) | (d.close < d.low)
+        d.loc[m, "high"] = d.loc[m, ["open", "high", "close"]].max(axis=1)
+        d.loc[m, "low"] = d.loc[m, ["open", "low", "close"]].min(axis=1)
+        lg("open_close_outside_range", m.sum(), "fixed" if m.sum() else "none", "high and low stretched to include open and close")
+        m = ~d.price_date.isin(cal)
+        w = ", ".join(x.strftime("%Y-%m-%d") for x in d.loc[m, "price_date"]) if 0 < m.sum() <= 3 else "weekends and holidays not in the SPY calendar"
+        d = d[~m]
+        lg("off_calendar_rows", m.sum(), "dropped" if m.sum() else "none", w)
         d = d.sort_values("price_date")
-        m = d.close.pct_change().abs()
-        r["moves_over_20pct"] = int((m > 0.20).sum())
-        for q, v in r.items():
-            c.execute("INSERT INTO data_quality_log (asset_id, check_name, result, detail) VALUES (?,?,?,?)",
-                      (i, q, "pass" if v == 0 else "flagged", str(v)))
-        for dt in d.loc[m > 0.20, "price_date"]:
-            c.execute("INSERT INTO data_quality_log (asset_id, price_date, check_name, result, detail) VALUES (?,?,?,?,?)",
-                      (i, dt.strftime("%Y-%m-%d"), "moves_over_20pct", "kept", "large one day move kept, not an error"))
+        mi = {x for x in cal if d.price_date.min() <= x <= d.price_date.max()} - set(d.price_date)
+        lg("missing_vs_calendar", len(mi), "kept" if mi else "none", "calendar days inside the asset's date range with no row")
+        v = int((d.volume == 0).sum())
+        lg("zero_volume_days", v, "kept" if v else "none")
+        r = d.close.pct_change().abs()
+        v = int((r > 0.20).sum())
+        lg("moves_over_20pct", v, "kept" if v else "none", ", ".join(x.strftime("%Y-%m-%d") for x in d.loc[r > 0.20, "price_date"]) or None)
+        c.executemany("INSERT INTO data_quality_log (asset_id, check_name, n_rows, action, detail) VALUES (?,?,?,?,?)", L)
         d["price_date"] = d.price_date.dt.strftime("%Y-%m-%d")
         d.insert(0, "asset_id", i)
-        d["volume"] = d.volume.astype(int)
+        d["volume"] = d.volume.astype("int64")
         c.executemany("INSERT INTO daily_prices VALUES (?,?,?,?,?,?,?)", d.itertuples(index=False, name=None))
         n += len(d)
     c.commit()

@@ -1,122 +1,244 @@
 Q1
 symbol asset_type  n_days first_date  last_date
-   GLD  commodity    1260 2012-11-12 2017-11-10
-   SLV  commodity    1260 2012-11-12 2017-11-10
-   USO  commodity    1260 2012-11-12 2017-11-10
-   DIA        etf    1260 2012-11-12 2017-11-10
-   IWM        etf    1260 2012-11-12 2017-11-10
-   QQQ        etf    1260 2012-11-12 2017-11-10
-   SPY        etf    1260 2012-11-12 2017-11-10
-   VOO        etf    1260 2012-11-12 2017-11-10
-   VTI        etf    1260 2012-11-12 2017-11-10
-  AAPL      stock    1260 2012-11-12 2017-11-10
-  AMZN      stock    1260 2012-11-12 2017-11-10
- GOOGL      stock    1260 2012-11-12 2017-11-10
-   JPM      stock    1260 2012-11-12 2017-11-10
-  META      stock    1260 2012-11-12 2017-11-10
-  MSFT      stock    1260 2012-11-12 2017-11-10
-  NVDA      stock    1260 2012-11-12 2017-11-10
-  TSLA      stock    1260 2012-11-12 2017-11-10
-     V      stock    1260 2012-11-12 2017-11-10
-   WMT      stock    1260 2012-11-12 2017-11-10
+   GLD  commodity    3197 2005-02-25 2017-11-06
+   SLV  commodity    2902 2006-04-28 2017-11-06
+   USO  commodity    2915 2006-04-10 2017-11-06
+   BTC     crypto    1142 2013-04-29 2017-11-06
+   ETH     crypto     568 2015-08-07 2017-11-06
+   DIA        etf    3197 2005-02-25 2017-11-06
+   IWM        etf    3197 2005-02-25 2017-11-06
+   QQQ        etf    3197 2005-02-25 2017-11-06
+   SPY        etf    3197 2005-02-25 2017-11-06
+   VOO        etf    1800 2010-09-14 2017-11-06
+   VTI        etf    3197 2005-02-25 2017-11-06
+  AAPL      stock    3197 2005-02-25 2017-11-06
+  AMZN      stock    3197 2005-02-25 2017-11-06
+ GOOGL      stock    3197 2005-02-25 2017-11-06
+   JPM      stock    3197 2005-02-25 2017-11-06
+  META      stock    1377 2012-05-18 2017-11-06
+  MSFT      stock    3197 2005-02-25 2017-11-06
+  NVDA      stock    3197 2005-02-25 2017-11-06
+  TSLA      stock    1854 2010-06-28 2017-11-06
+     V      stock    2428 2008-03-18 2017-11-06
+   WMT      stock    3197 2005-02-25 2017-11-06
 
 Q2
 asset_type symbol price_date  best_20d_return
- commodity    USO 2016-03-11           0.2753
-       etf    IWM 2016-12-05           0.1505
+ commodity    USO 2009-03-23           0.3628
+    crypto    BTC 2013-11-29           4.5489
+       etf    IWM 2009-04-06           0.3043
      stock   TSLA 2013-05-13           1.0277
 
 Q3
-asset_type   yr  avg_return
- commodity 2013     -0.2062
- commodity 2014     -0.2198
- commodity 2015     -0.2282
- commodity 2016      0.0928
-       etf 2013      0.3034
-       etf 2014      0.1329
-       etf 2015      0.0144
-       etf 2016      0.1566
-     stock 2013      0.6981
-     stock 2014      0.2046
-     stock 2015      0.2941
-     stock 2016      0.3506
+asset_type  share_up  share_above_median  n_rows
+ commodity    0.5217              0.4671    8819
+    crypto    0.5684              0.5506    1580
+       etf    0.5837              0.4529   17395
+     stock    0.5562              0.5093   27388
 
 Q4
-asset_type  share_up  n_rows
- commodity    0.4761    3705
-       etf    0.6121    7410
-     stock    0.5743   12350
+symbol asset_type first_date  last_date  n_days  total_return  ann_vol  max_drawdown
+   USO  commodity 2006-04-10 2017-11-06    2915       -0.8308   0.3439       -0.9322
+  NVDA      stock 2005-02-25 2017-11-06    3197       22.5114   0.4708       -0.8508
+   BTC     crypto 2013-04-29 2017-11-06    1142       47.5870   0.8393       -0.8453
+   ETH     crypto 2015-08-07 2017-11-06     568      106.9025   1.6323       -0.8430
+   SLV  commodity 2006-04-28 2017-11-06    2902        0.1781   0.3306       -0.7237
+   JPM      stock 2005-02-25 2017-11-06    3197        2.2708   0.3995       -0.7012
+ GOOGL      stock 2005-02-25 2017-11-06    3197       10.2195   0.2951       -0.6530
+  AMZN      stock 2005-02-25 2017-11-06    3197       31.0280   0.3974       -0.6525
+  AAPL      stock 2005-02-25 2017-11-06    3197       29.4748   0.3299       -0.6087
+   IWM        etf 2005-02-25 2017-11-06    3197        1.5894   0.2408       -0.5989
+  MSFT      stock 2005-02-25 2017-11-06    3197        2.9895   0.2635       -0.5912
+   VTI        etf 2005-02-25 2017-11-06    3197        1.5520   0.1905       -0.5666
+   SPY        etf 2005-02-25 2017-11-06    3197        1.4468   0.1898       -0.5647
+   DIA        etf 2005-02-25 2017-11-06    3197        1.5319   0.1773       -0.5378
+  META      stock 2012-05-18 2017-11-06    1377        3.7128   0.3749       -0.5362
+   QQQ        etf 2005-02-25 2017-11-06    3197        3.5258   0.2014       -0.5340
+     V      stock 2008-03-18 2017-11-06    2428        9.7070   0.3198       -0.5207
+  TSLA      stock 2010-06-28 2017-11-06    1854       16.8106   0.5326       -0.4977
+   GLD  commodity 2005-02-25 2017-11-06    3197        1.7966   0.1921       -0.4556
+   WMT      stock 2005-02-25 2017-11-06    3197        1.0266   0.1903       -0.3644
+   VOO        etf 2010-09-14 2017-11-06    1800        1.6419   0.1415       -0.1874
 
 Q5
-symbol asset_type first_date  last_date  n_days  total_return  ann_vol  max_drawdown
-   USO  commodity 2012-11-12 2017-11-10    1260       -0.6385   0.3167       -0.7978
-   SLV  commodity 2012-11-12 2017-11-10    1260       -0.4916   0.2455       -0.6058
-  TSLA      stock 2012-11-12 2017-11-10    1260        8.7519   0.4736       -0.4977
-   GLD  commodity 2012-11-12 2017-11-10    1260       -0.2766   0.1579       -0.4075
-   WMT      stock 2012-11-12 2017-11-10    1260        0.4298   0.1658       -0.3644
-  AAPL      stock 2012-11-12 2017-11-10    1260        1.4905   0.2446       -0.3337
-  AMZN      stock 2012-11-12 2017-11-10    1260        3.9691   0.2919       -0.3053
-  META      stock 2012-11-12 2017-11-10    1260        7.8919   0.3335       -0.2947
-   IWM        etf 2012-11-12 2017-11-10    1260        0.9955   0.1563       -0.2568
-  NVDA      stock 2012-11-12 2017-11-10    1260       18.5620   0.3485       -0.2527
-   JPM      stock 2012-11-12 2017-11-10    1260        1.7435   0.2022       -0.2322
- GOOGL      stock 2012-11-12 2017-11-10    1260        2.1361   0.2199       -0.1853
-  MSFT      stock 2012-11-12 2017-11-10    1260        2.4052   0.2242       -0.1805
-   QQQ        etf 2012-11-12 2017-11-10    1260        1.5746   0.1443       -0.1610
-     V      stock 2012-11-12 2017-11-10    1260        2.2507   0.2002       -0.1577
-   VTI        etf 2012-11-12 2017-11-10    1260        1.0498   0.1214       -0.1514
-   DIA        etf 2012-11-12 2017-11-10    1260        1.0433   0.1148       -0.1388
-   SPY        etf 2012-11-12 2017-11-10    1260        1.0680   0.1195       -0.1303
-   VOO        etf 2012-11-12 2017-11-10    1260        1.0682   0.1202       -0.1301
+              check_name  action  n_assets  n_rows
+         duplicate_dates    none        21       0
+          high_below_low    none        21       0
+     missing_vs_calendar    none        21       0
+        moves_over_20pct    kept         8      58
+        moves_over_20pct    none        13       0
+       nonpositive_price    none        21       0
+             null_values    none        21       0
+       off_calendar_rows dropped        10     775
+       off_calendar_rows    none        11       0
+open_close_outside_range    none        21       0
+        zero_volume_days    kept        10     178
+        zero_volume_days    none        11       0
 
 Q6
-         model_name  avg_accuracy  avg_f1  avg_auc  auc_rank
-logistic_regression        0.5651  0.7210   0.5056         1
-  gradient_boosting        0.5438  0.6683   0.5042         2
-      random_forest        0.5446  0.6801   0.5019         3
-          always_up        0.5679  0.7237   0.5000         4
+ cluster_id                                                     members  avg_ann_vol  avg_max_dd
+          0 AAPL DIA GLD GOOGL IWM META MSFT QQQ SPY TSLA V VOO VTI WMT        0.260      -0.515
+          1                                   AMZN BTC JPM NVDA SLV USO        0.464      -0.784
+          2                                                         ETH        1.632      -0.843
 
 Q7
-fold          model_name  roc_auc  rk
-2014       random_forest   0.5127   1
-2014   gradient_boosting   0.5070   2
-2014 logistic_regression   0.5027   3
-2014           always_up   0.5000   4
-2015           always_up   0.5000   1
-2015 logistic_regression   0.4924   2
-2015   gradient_boosting   0.4919   3
-2015       random_forest   0.4914   4
-2016 logistic_regression   0.5288   1
-2016       random_forest   0.5136   2
-2016   gradient_boosting   0.5110   3
-2016           always_up   0.5000   4
-2017   gradient_boosting   0.5069   1
-2017           always_up   0.5000   2
-2017 logistic_regression   0.4986   3
-2017       random_forest   0.4897   4
+     task feature_set model_name  avg_accuracy  avg_f1  avg_auc  avg_ic  auc_rank
+rel_up_5d         all     logreg        0.5174  0.3757   0.5178  0.0283         1
+rel_up_5d         all         rf        0.5135  0.3501   0.5173  0.0226         2
+rel_up_5d         all         gb        0.5144  0.3672   0.5148  0.0165         3
+rel_up_5d         all  ml_signal        0.5112  0.3650   0.5112  0.0133         4
+rel_up_5d         all  always_up        0.4896  0.6573   0.5000     NaN         5
+rel_up_5d       base7     logreg        0.5195  0.1795   0.5163  0.0233         1
+rel_up_5d       base7         rf        0.5148  0.2747   0.5131  0.0190         2
+rel_up_5d       base7         gb        0.5145  0.2668   0.5118  0.0164         3
+rel_up_5d       base7  always_up        0.4896  0.6573   0.5000     NaN         4
+    up_5d         all         rf        0.5618  0.7103   0.5140 -0.0054         1
+    up_5d         all  ml_signal        0.5628  0.7128   0.5132 -0.0158         2
+    up_5d         all     logreg        0.5617  0.7117   0.5100 -0.0262         3
+    up_5d         all         gb        0.5576  0.7031   0.5073 -0.0083         4
+    up_5d         all  always_up        0.5651  0.7216   0.5000     NaN         5
+    up_5d       base7     logreg        0.5629  0.7147   0.5021 -0.0160         1
+    up_5d       base7  always_up        0.5651  0.7216   0.5000     NaN         2
+    up_5d       base7         rf        0.5598  0.7091   0.4982 -0.0057         3
+    up_5d       base7         gb        0.5533  0.6993   0.4965 -0.0101         4
 
 Q8
-   model_name  pred_up  actual_up    n
-random_forest        0          0 1055
-random_forest        0          1 1436
-random_forest        1          0 6942
-random_forest        1          1 8978
+ fold model_name  roc_auc  rk
+ 2010     logreg   0.5154   1
+ 2010  always_up   0.5000   2
+ 2010         rf   0.4981   3
+ 2010         gb   0.4960   4
+ 2011     logreg   0.5234   1
+ 2011  always_up   0.5000   2
+ 2011         gb   0.4992   3
+ 2011         rf   0.4898   4
+ 2012         rf   0.5529   1
+ 2012         gb   0.5472   2
+ 2012     logreg   0.5366   3
+ 2012  always_up   0.5000   4
+ 2013  always_up   0.5000   1
+ 2013         rf   0.4631   2
+ 2013         gb   0.4566   3
+ 2013     logreg   0.4512   4
+ 2014         rf   0.5223   1
+ 2014  always_up   0.5000   2
+ 2014         gb   0.4866   3
+ 2014     logreg   0.4816   4
+ 2015     logreg   0.5362   1
+ 2015         rf   0.5242   2
+ 2015         gb   0.5230   3
+ 2015  always_up   0.5000   4
+ 2016         gb   0.5478   1
+ 2016         rf   0.5459   2
+ 2016     logreg   0.5131   3
+ 2016  always_up   0.5000   4
+ 2017     logreg   0.5228   1
+ 2017         rf   0.5155   2
+ 2017         gb   0.5021   3
+ 2017  always_up   0.5000   4
 
 Q9
-              check_name  result  n_assets_or_rows
-         duplicate_dates    pass                19
-          high_below_low    pass                19
- missing_vs_spy_calendar    pass                19
-        moves_over_20pct flagged                 3
-        moves_over_20pct    kept                 3
-        moves_over_20pct    pass                16
-       nonpositive_price    pass                19
-             null_values    pass                19
-open_close_outside_range    pass                19
-        zero_volume_days    pass                19
+     task  pred_up  actual_up     n
+rel_up_5d        0          0 14024
+rel_up_5d        0          1 13224
+rel_up_5d        1          0  5340
+rel_up_5d        1          1  5348
+    up_5d        0          0   690
+    up_5d        0          1   792
+    up_5d        1          0 15838
+    up_5d        1          1 20616
 
 Q10
- cluster_id                                               members  avg_ann_vol  avg_max_dd
-          0 AAPL DIA GLD GOOGL IWM JPM MSFT QQQ SPY V VOO VTI WMT        0.169      -0.218
-          1                                               SLV USO        0.281      -0.702
-          2                                   AMZN META NVDA TSLA        0.362      -0.338
+        name  total_ret  ann_ret  sharpe  max_dd  win_rate  n_trades  sharpe_rank
+equal_weight      4.823    0.253   1.616  -0.165     0.957       216            1
+   long_term      3.259    0.204   1.376  -0.174     0.669      1203            2
+ ml_relative      9.039    0.343   1.340  -0.375     0.559      1456            3
+  short_term      3.893    0.225   1.008  -0.353     0.529      5828            4
+    mid_term      1.983    0.150   0.929  -0.295     0.527      8925            5
+buy_hold_spy      1.601    0.130   0.903  -0.186       NaN         1            6
+   ml_signal      0.795    0.078   0.601  -0.215     0.576      1304            7
+
+Q11
+ prob_bucket  n_buys  avg_fwd_5d_return
+         0.5      42            -0.0044
+         0.6     651             0.0050
+         0.7       8            -0.0535
+         0.8       4             0.0362
+
+Q12
+                name action  n_reviews  change_in_daily_return_bps
+  long_term_reviewed   keep         10                       -3.05
+  long_term_reviewed   tune         23                        6.54
+   mid_term_reviewed   keep         16                       12.69
+   mid_term_reviewed   tune         25                        5.00
+ml_relative_reviewed   keep         49                        4.34
+ml_relative_reviewed   tune         20                       12.87
+  ml_signal_reviewed   keep         19                        0.33
+  ml_signal_reviewed   tune         11                        1.39
+ short_term_reviewed   keep         30                       14.34
+ short_term_reviewed   tune         30                        6.75
+
+Q13
+              name changed_on   ended_on triggered_by                                                                                  params  ann_ret  version_rank
+ml_signal_reviewed 2017-10-05 2017-10-30    scheduled {"top_n": 10, "min_prob": 0.5, "rebalance_threshold": 0.02, "max_position_weight": 0.3}   1.2721             1
+ml_signal_reviewed 2015-07-08 2017-10-05    scheduled {"top_n": 14, "min_prob": 0.5, "rebalance_threshold": 0.02, "max_position_weight": 0.3}   0.5759             2
+ml_signal_reviewed 2011-10-03 2012-01-03    scheduled  {"top_n": 9, "min_prob": 0.5, "rebalance_threshold": 0.02, "max_position_weight": 0.3}   0.5459             3
+
+Q14
+        name   yr  year_return
+buy_hold_spy 2010        0.110
+buy_hold_spy 2011        0.019
+buy_hold_spy 2012        0.160
+buy_hold_spy 2013        0.323
+buy_hold_spy 2014        0.135
+buy_hold_spy 2015        0.012
+buy_hold_spy 2016        0.120
+buy_hold_spy 2017        0.165
+equal_weight 2010        0.128
+equal_weight 2011        0.059
+equal_weight 2012        0.152
+equal_weight 2013        0.539
+equal_weight 2014        0.058
+equal_weight 2015        0.113
+equal_weight 2016        0.380
+equal_weight 2017        0.693
+   long_term 2010        0.128
+   long_term 2011       -0.033
+   long_term 2012        0.170
+   long_term 2013        0.472
+   long_term 2014        0.033
+   long_term 2015        0.071
+   long_term 2016        0.208
+   long_term 2017        0.697
+    mid_term 2010       -0.098
+    mid_term 2011       -0.030
+    mid_term 2012        0.069
+    mid_term 2013        0.464
+    mid_term 2014        0.084
+    mid_term 2015       -0.168
+    mid_term 2016        0.329
+    mid_term 2017        0.818
+ ml_relative 2010        0.193
+ ml_relative 2011        0.036
+ ml_relative 2012        0.128
+ ml_relative 2013        0.231
+ ml_relative 2014       -0.096
+ ml_relative 2015       -0.053
+ ml_relative 2016        1.005
+ ml_relative 2017        2.411
+   ml_signal 2010       -0.004
+   ml_signal 2011       -0.055
+   ml_signal 2012        0.020
+   ml_signal 2013        0.217
+   ml_signal 2014       -0.116
+   ml_signal 2015       -0.019
+   ml_signal 2016        0.127
+   ml_signal 2017        0.573
+  short_term 2010       -0.049
+  short_term 2011        0.014
+  short_term 2012       -0.010
+  short_term 2013        0.540
+  short_term 2014        0.205
+  short_term 2015       -0.186
+  short_term 2016        0.531
+  short_term 2017        1.217

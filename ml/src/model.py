@@ -1,55 +1,79 @@
-# Names that must stay: DB, F, Y, M, the function name main, and every table and column name. Names that can change: R, c, d, t, k, m, p, q, x, y, the loop variables.
-import sqlite3, os, numpy as np, pandas as pd
-from sklearn.linear_model import LogisticRegression
-from sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier
-from sklearn.preprocessing import StandardScaler
-from sklearn.pipeline import make_pipeline
+# Names that must stay: DB, F7, FA, T, Y, the function name main, and every table and column name. Names that can change: R, c, d, e, g, k, m, p, q, u, x, the loop variables.
+import sqlite3, os, json, time, warnings
+import numpy as np, pandas as pd
+from scipy.stats import spearmanr
 from sklearn.dummy import DummyClassifier
+from sklearn.ensemble import RandomForestClassifier, HistGradientBoostingClassifier
+from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, roc_auc_score
+from sklearn.model_selection import GridSearchCV, TimeSeriesSplit
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
 
+warnings.filterwarnings("ignore")
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DB = os.path.join(R, "asset_universe.db")
-F = ["ret_1d", "ret_5d", "ret_20d", "ma_ratio", "vol_20", "rsi_14", "vol_chg"]
-Y = [2014, 2015, 2016, 2017]
+F7 = ["ret_1d", "ret_5d", "ret_20d", "ma_ratio", "vol_20", "rsi_14", "vol_chg"]
+FA = F7 + ["ret_60d", "mkt_ret_5d", "rel_ret_20", "rank_ret_20", "dist_hi_60", "type_etf", "type_commodity", "type_crypto"]
+T = ["up_5d", "rel_up_5d"]
+Y = list(range(2010, 2018))
 M = {
-    "always_up": lambda: DummyClassifier(strategy="prior"),
-    "logistic_regression": lambda: make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000)),
-    "random_forest": lambda: RandomForestClassifier(n_estimators=300, max_depth=6, min_samples_leaf=50, random_state=0, n_jobs=-1),
-    "gradient_boosting": lambda: GradientBoostingClassifier(n_estimators=200, max_depth=3, learning_rate=0.05, subsample=0.8, random_state=0),
+    "logreg": (lambda: make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000)), {"logisticregression__C": [0.01, 1.0]}),
+    "rf": (lambda: RandomForestClassifier(n_estimators=150, max_depth=6, random_state=0, n_jobs=2), {"min_samples_leaf": [50, 300]}),
+    "gb": (lambda: HistGradientBoostingClassifier(learning_rate=0.05, max_depth=3, early_stopping=False, random_state=0), {"max_iter": [60, 150]}),
 }
+
+
+def ic(d, p):
+    q = d.assign(p=p).groupby("price_date").filter(lambda g: len(g) >= 5)
+    s = q.groupby("price_date").apply(lambda g: spearmanr(g.p, g.fwd_ret_5d)[0], include_groups=False)
+    return float(s.mean())
 
 
 def main():
     c = sqlite3.connect(DB)
     c.execute("PRAGMA foreign_keys = ON")
-    c.execute("DELETE FROM predictions")
-    c.execute("DELETE FROM model_runs")
-    d = pd.read_sql("SELECT * FROM features WHERE up_5d IS NOT NULL ORDER BY price_date, asset_id", c)
-    t = sorted(d.price_date.unique())
+    c.executescript("DELETE FROM predictions; DELETE FROM model_runs;")
+    d = pd.read_sql("SELECT f.*, a.asset_type FROM features f JOIN assets a USING (asset_id) WHERE f.up_5d IS NOT NULL ORDER BY f.price_date, f.asset_id", c)
+    for k in ["etf", "commodity", "crypto"]:
+        d["type_" + k] = (d.asset_type == k).astype(int)
+    u = sorted(d.price_date.unique())
     imp = []
     for y in Y:
-        i = next(k for k, v in enumerate(t) if v >= f"{y}-01-01")
-        tr = d[d.price_date < t[i - 5]]
-        te = d[(d.price_date >= t[i]) & (d.price_date < f"{y + 1}-01-01")]
-        for n, mk in M.items():
-            m = mk().fit(tr[F], tr.up_5d)
-            p = m.predict_proba(te[F])[:, 1]
-            q = (p >= 0.5).astype(int) if n != "always_up" else np.ones(len(te), dtype=int)
-            if n == "always_up":
-                p = np.full(len(te), tr.up_5d.mean())
-            x = te.up_5d.values
-            k = c.execute(
-                "INSERT INTO model_runs (model_name, fold, train_start, train_end, test_start, test_end, n_train, n_test, accuracy, prec, rec, f1, roc_auc) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                (n, str(y), tr.price_date.min(), tr.price_date.max(), te.price_date.min(), te.price_date.max(), len(tr), len(te),
-                 accuracy_score(x, q), precision_score(x, q, zero_division=0), recall_score(x, q, zero_division=0),
-                 f1_score(x, q, zero_division=0), roc_auc_score(x, p))).lastrowid
-            c.executemany("INSERT INTO predictions VALUES (?,?,?,?,?,?)",
-                          [(k, int(a), s, float(b), int(e), int(g)) for a, s, b, e, g in zip(te.asset_id, te.price_date, p, q, x)])
-            if n == "random_forest":
-                imp.append(pd.Series(m.feature_importances_, index=F, name=y))
-    c.commit()
-    pd.concat(imp, axis=1).to_csv(os.path.join(R, "results", "rf_feature_importance.csv"))
-    print(pd.read_sql("SELECT model_name, fold, n_train, n_test, ROUND(accuracy,4) acc, ROUND(prec,4) prec, ROUND(rec,4) rec, ROUND(f1,4) f1, ROUND(roc_auc,4) auc FROM model_runs ORDER BY fold, model_name", c).to_string(index=False))
+        t0 = min(x for x in u if x.startswith(str(y)))
+        cut = u[u.index(t0) - 5]
+        tr = d[d.price_date < cut]
+        te = d[d.price_date.str.startswith(str(y))]
+        for t in T:
+            best = {}
+            for fs, cols in [("base7", F7), ("all", FA)]:
+                t1 = time.time()
+                e = [("always_up", DummyClassifier(strategy="constant", constant=1).fit(tr[cols], tr[t]), None, None)]
+                for k, (mk, g) in M.items():
+                    s = GridSearchCV(mk(), g, cv=TimeSeriesSplit(3, gap=110), scoring="roc_auc", n_jobs=1).fit(tr[cols], tr[t])
+                    e.append((k, s.best_estimator_, s.best_params_, s.best_score_))
+                for k, m, pa, cv in e:
+                    p = m.predict_proba(te[cols])[:, 1]
+                    h = (p > 0.5).astype(int)
+                    yt = te[t]
+                    r = (accuracy_score(yt, h), precision_score(yt, h, zero_division=0), recall_score(yt, h, zero_division=0), f1_score(yt, h, zero_division=0),
+                         roc_auc_score(yt, p), ic(te, p) if k != "always_up" else None)
+                    best[(fs, k)] = (m, pa, cv, p, h, r)
+                    if k == "rf" and fs == "all":
+                        imp += [(t, y, a, float(b)) for a, b in zip(cols, m.feature_importances_)]
+                print(y, t, fs, round(time.time() - t1), "s", flush=True)
+            sel = max(["logreg", "rf", "gb"], key=lambda k: best[("all", k)][2])
+            for (fs, k), (m, pa, cv, p, h, r) in list(best.items()) + [(("all", "ml_signal"), best[("all", sel)])]:
+                pj = json.dumps({"model": sel, **(pa or {})}) if k == "ml_signal" else json.dumps(pa)
+                if fs == "base7" and k == "ml_signal":
+                    continue
+                cur = c.execute("INSERT INTO model_runs (task, model_name, feature_set, fold, train_start, train_end, test_start, test_end, n_train, n_test, params, cv_auc, accuracy, prec, rec, f1, roc_auc, ic) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                                (t, k, fs, y, tr.price_date.min(), tr.price_date.max(), te.price_date.min(), te.price_date.max(), len(tr), len(te), pj, cv) + tuple(r))
+                if fs == "all" and k != "always_up":
+                    c.executemany("INSERT INTO predictions VALUES (?,?,?,?,?,?)",
+                                  [(cur.lastrowid, int(a), b, float(q), int(z), int(w)) for a, b, q, z, w in zip(te.asset_id, te.price_date, p, h, te[t])])
+            c.commit()
+    pd.DataFrame(imp, columns=["task", "fold", "feature", "importance"]).to_csv(os.path.join(R, "results", "rf_importance.csv"), index=False)
     c.close()
 
 
