@@ -32,7 +32,7 @@ Needs Python 3 and SQLite 3.35 or newer (for SQRT and POWER in SQL). The whole p
     pip install -r requirements.txt
     python src/run_all.py
 
-This deletes and rebuilds asset_universe.db, and rewrites results/ and figures/. To run one step at a time, use the order in src/run_all.py: load.py, features.py, model.py, sim.py, cluster.py, stats.py, checks.py, run_queries.py, eda.py, schema_diagram.py, bench.py. Every script runs from any folder. Fixed random seeds are used, so the results should match the report.
+This deletes and rebuilds asset_universe.db, and rewrites results/ and figures/. To run one step at a time, use the order in src/run_all.py: load.py, features.py, model.py, sim.py, cluster.py, stats.py, checks.py, run_queries.py, eda.py, schema_diagram.py, bench.py. Every script runs from any folder. Fixed random seeds are used, so the results should match the report. The only numbers that change from computer to computer are the two index timings from bench.py.
 
 ## Data
 
