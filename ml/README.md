@@ -18,10 +18,11 @@ CS 210 Data Management in Data Science. Individual project by Yash Mehta (Net ID
 * src/checks.py: 6 correctness tests (results/checks.txt)
 * src/run_queries.py: runs sql/queries.sql and saves results/query_outputs.txt
 * src/eda.py: makes the five charts in figures/
+* src/schema_diagram.py: draws the table diagram (figures/er_diagram.png) from the database
 * src/bench.py: index timing test (results/index_benchmark.txt)
 * src/run_all.py: runs everything above in order
-* asset_universe.db: not included in this repo, since run_all.py builds it
-* data/raw: not included in this repo (see Data below); put the raw files here before running
+* asset_universe.db: the finished SQLite database
+* data/raw: the 21 raw price files and the crypto data license
 * results: saved outputs
 
 ## How to run
@@ -31,7 +32,7 @@ Needs Python 3 and SQLite 3.35 or newer (for SQRT and POWER in SQL). The whole p
     pip install -r requirements.txt
     python src/run_all.py
 
-This deletes and rebuilds asset_universe.db, and rewrites results/ and figures/. To run one step at a time, use the order in src/run_all.py: load.py, features.py, model.py, sim.py, cluster.py, stats.py, checks.py, run_queries.py, eda.py, bench.py. Every script runs from any folder. Fixed random seeds are used, so the results should match the report.
+This deletes and rebuilds asset_universe.db, and rewrites results/ and figures/. To run one step at a time, use the order in src/run_all.py: load.py, features.py, model.py, sim.py, cluster.py, stats.py, checks.py, run_queries.py, eda.py, schema_diagram.py, bench.py. Every script runs from any folder. Fixed random seeds are used, so the results should match the report.
 
 ## Data
 
